@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping list example</title>
+    <style>
+      li {
+        margin-bottom: 10px;
+      }
+
+      li button {
+        font-size: 12px;
+        margin-left: 20px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h1>My shopping list</h1>
+
+    <form>
+      <label for="item">Enter a new item:</label>
+      <input type="text" name="item" id="item">
+      <button>Add item</button>
+    </form>
+
+    <ul>
+
+    </ul>
+
+    <script>
+        /*
+        Based on this task: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting#creating_a_dynamic_shopping_list
+        */
+        const list = document.querySelector("ul")
+        const input = document.querySelector("input")
+        const button = document.querySelector("button")
+
+        button.addEventListener('click', function(e){
+            e.preventDefault();
+            
+            //Store User Input
+            const itemName = input.value;
+            input.value = "";
+
+            //Create New Entry in List
+            const listItem = document.createElement("li");
+            const listText = document.createElement("span");
+            const listButton = document.createElement("button");
+
+            //Add text and button to <li>
+            listItem.appendChild(listText);
+            listItem.appendChild(listButton);
+
+            //Set text of elements
+            listText.textContent = itemName;
+            listButton.textContent = "Delete";
+
+            //Add <li> to <ul>
+            list.appendChild(listItem);
+
+            //Delete Button Event Handler
+            listButton.addEventListener('click', function(e) {
+                list.removeChild(listItem)
+            });
+
+            //Focus on Input Element
+            input.focus();
+        })
+    </script>
+  </body>
+</html>
